@@ -1,0 +1,7 @@
+{
+  "name": "ServeSafe Marketplace",
+  "description": "A secure platform connecting service providers with clients, featuring AI-powered market analysis, local discovery, and an escrow payment system.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
