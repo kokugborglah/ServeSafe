@@ -28,6 +28,8 @@ import EscrowModal from './components/EscrowModal';
 import TopUpModal from './components/TopUpModal';
 import ProviderOnboarding from './components/ProviderOnboarding';
 import SupportWidget from './components/SupportWidget';
+import Footer from './components/Footer';
+import LegalView from './components/LegalView';
 
 function App() {
   const [view, setView] = useState<AppView>(AppView.HOME);
@@ -52,6 +54,9 @@ function App() {
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState('');
   const chatEndRef = useRef<HTMLDivElement>(null);
+
+  // Legal Doc State
+  const [activeLegalDoc, setActiveLegalDoc] = useState<string>('faq');
 
   useEffect(() => {
     // Get location on mount for maps grounding
@@ -168,6 +173,12 @@ function App() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chatHistory]);
 
+  const handleNavigateToLegal = (docId: string) => {
+    setActiveLegalDoc(docId);
+    setView(AppView.LEGAL);
+    window.scrollTo(0, 0);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans">
       {/* Header */}
@@ -270,6 +281,11 @@ function App() {
         {/* PROVIDER ONBOARDING VIEW */}
         {view === AppView.PROVIDER_ONBOARDING && (
           <ProviderOnboarding onBack={() => setView(AppView.HOME)} />
+        )}
+
+        {/* LEGAL VIEW */}
+        {view === AppView.LEGAL && (
+          <LegalView initialDocId={activeLegalDoc} onClose={() => setView(AppView.HOME)} />
         )}
 
         {/* SEARCH RESULTS VIEW */}
@@ -449,6 +465,8 @@ function App() {
           </div>
         )}
       </main>
+
+      <Footer onNavigate={handleNavigateToLegal} />
 
       {/* Global Support Widget */}
       <SupportWidget />

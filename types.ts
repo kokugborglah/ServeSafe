@@ -32,6 +32,7 @@ export interface ChatMessage {
 export interface GroundingSource {
   title: string;
   uri: string;
+  address?: string;
 }
 
 export interface MapPlace {
@@ -57,5 +58,6 @@ export enum AppView {
   PROVIDER_PROFILE = 'PROVIDER_PROFILE',
   ESCROW_DASHBOARD = 'ESCROW_DASHBOARD',
   AI_CONCIERGE = 'AI_CONCIERGE',
-  PROVIDER_ONBOARDING = 'PROVIDER_ONBOARDING'
+  PROVIDER_ONBOARDING = 'PROVIDER_ONBOARDING',
+  LEGAL = 'LEGAL'
 }
