@@ -121,3 +121,27 @@ export const getSupportResponse = async (history: {role: string, parts: {text: s
     return "I'm having trouble connecting to support right now. Please try using our WhatsApp channel.";
   }
 };
+
+// 6. Provider Profile Generator (Flash)
+export const generateProviderProfile = async (role: string): Promise<{ bio: string; skills: string[] }> => {
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: `Generate a professional, trustworthy bio (max 50 words) and a list of 5 specific, high-value technical skills for a "${role}" operating in the Ghanaian market. Ensure skills are concise (1-3 words). Return strictly valid JSON format: { "bio": "...", "skills": ["...", "..."] }`,
+      config: {
+        responseMimeType: "application/json"
+      }
+    });
+
+    const text = response.text || "{}";
+    const parsed = JSON.parse(text);
+    
+    // Fallback validation
+    if (!parsed.bio || !Array.isArray(parsed.skills)) throw new Error("Invalid format");
+    
+    return parsed;
+  } catch (error) {
+    console.error("Profile generation error:", error);
+    return { bio: `Professional ${role} with extensive experience. Dedicated to quality service and customer satisfaction.`, skills: ["Professional", "Reliable", "Skilled", "Experienced", "Certified"] };
+  }
+};

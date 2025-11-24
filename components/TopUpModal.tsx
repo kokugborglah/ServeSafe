@@ -7,6 +7,9 @@ interface TopUpModalProps {
   userEmail?: string;
 }
 
+// TODO: REPLACE THIS WITH YOUR ACTUAL PAYSTACK PUBLIC KEY
+const PAYSTACK_PUBLIC_KEY = 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+
 const TopUpModal: React.FC<TopUpModalProps> = ({ onClose, onSuccess, userEmail = 'customer@example.com' }) => {
   const [amount, setAmount] = useState<string>('50');
   const [isLoading, setIsLoading] = useState(false);
@@ -14,6 +17,12 @@ const TopUpModal: React.FC<TopUpModalProps> = ({ onClose, onSuccess, userEmail =
   const handlePayment = () => {
     const numAmount = parseFloat(amount);
     if (!numAmount || numAmount <= 0) return;
+
+    // Developer Experience Check
+    if (PAYSTACK_PUBLIC_KEY === 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx') {
+      alert("DEVELOPER NOTE: You must replace 'PAYSTACK_PUBLIC_KEY' in components/TopUpModal.tsx with your actual Paystack Public Key to process payments.");
+      return;
+    }
 
     setIsLoading(true);
 
@@ -27,11 +36,11 @@ const TopUpModal: React.FC<TopUpModalProps> = ({ onClose, onSuccess, userEmail =
     }
 
     const handler = paystackPop.setup({
-      key: 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', // Replace with your public key
+      key: PAYSTACK_PUBLIC_KEY,
       email: userEmail,
       amount: numAmount * 100, // Paystack expects amount in lowest currency unit (kobo/pesewa/cents)
-      currency: 'GHS', // Using GHS to ensure Mobile Money option is visible in the demo
-      channels: ['card', 'mobile_money'], // Explicitly enabling Mobile Money
+      currency: 'GHS', 
+      channels: ['card', 'mobile_money'],
       callback: (response: any) => {
         // Payment successful
         onSuccess(numAmount);
@@ -63,12 +72,12 @@ const TopUpModal: React.FC<TopUpModalProps> = ({ onClose, onSuccess, userEmail =
           <div className="mb-6">
             <label className="block text-sm font-medium text-slate-700 mb-2">Amount to Load</label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold">GHS</span>
               <input
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full pl-8 pr-4 py-3 text-2xl font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-14 pr-4 py-3 text-2xl font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="0.00"
               />
             </div>

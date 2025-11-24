@@ -19,7 +19,11 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
             </div>
             <div>
               <h4 class="font-bold text-blue-700">Is ServeSafe available in my area?</h4>
-              <p class="text-slate-600">We currently operate primarily in Ghana. You can use our AI-powered map search to find providers specifically in your neighborhood.</p>
+              <p class="text-slate-600">We operate primarily in Ghana. You can use our AI-powered map search to find providers specifically in your neighborhood. Use the <strong>"Verified Only"</strong> filter on the search page to find providers who have passed our ID verification checks.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-blue-700">How do I stay updated?</h4>
+              <p class="text-slate-600">We have an integrated <strong>Notification System</strong> (Bell icon). You will receive real-time alerts for quote updates, work completion, and payment confirmations.</p>
             </div>
           </div>
         </section>
@@ -32,12 +36,20 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
               <p class="text-slate-600">You must load funds into your ServeSafe Wallet. We use <strong>Paystack</strong> to securely process payments via Mobile Money (MTN, Vodafone, AirtelTigo) and Credit/Debit Cards.</p>
             </div>
             <div>
+              <h4 class="font-bold text-blue-700">What currency do you use?</h4>
+              <p class="text-slate-600">All transactions are processed in <strong>Ghanaian Cedis (GHS)</strong>.</p>
+            </div>
+            <div>
               <h4 class="font-bold text-blue-700">What is the Fee Structure?</h4>
               <p class="text-slate-600">We use an <strong>All-Inclusive Pricing</strong> model. The price you see on a quote is exactly what you pay. There are no hidden fees added at checkout. This price includes the provider's rate and the platform service fees.</p>
             </div>
             <div>
               <h4 class="font-bold text-blue-700">Is my money safe?</h4>
               <p class="text-slate-600">Yes. When you accept a quote, funds are moved to a secure <strong>Escrow</strong> account. The provider is <em>not</em> paid until you click "Approve & Release Funds" after the work is done.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-blue-700">Where can I get a receipt?</h4>
+              <p class="text-slate-600">A digital <strong>Payment Receipt</strong> is generated automatically upon releasing funds from Escrow. This receipt details the service date, provider, and total amount paid (GHS).</p>
             </div>
           </div>
         </section>
@@ -46,12 +58,16 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
           <h3 class="text-xl font-bold text-slate-900 mb-3">For Service Providers</h3>
           <div class="space-y-4">
             <div>
-              <h4 class="font-bold text-blue-700">How do I get paid?</h4>
-              <p class="text-slate-600">Once a client releases funds, your earnings (Base Rate minus Platform Fee) are instantly credited to your Provider Wallet. You can withdraw to Mobile Money or Bank Account.</p>
+              <h4 class="font-bold text-blue-700">How do I improve my profile?</h4>
+              <p class="text-slate-600">You can use our <strong>AI Profile Generator</strong> during onboarding to automatically create a professional bio and list of skills based on your role. Verified providers (Blue Shield) also appear higher in search results.</p>
+            </div>
+             <div>
+              <h4 class="font-bold text-blue-700">How do ratings work?</h4>
+              <p class="text-slate-600">Clients rate you (1-5 stars) after every completed job. Your profile displays your average rating and total job count. Consistently high ratings (4.5+) improve your visibility.</p>
             </div>
             <div>
-              <h4 class="font-bold text-blue-700">What is the "Verified" badge?</h4>
-              <p class="text-slate-600">Providers who submit government-issued ID and professional credentials can earn a Blue Shield badge. This increases trust and visibility in search results.</p>
+              <h4 class="font-bold text-blue-700">How do I get paid?</h4>
+              <p class="text-slate-600">Once a client releases funds, your earnings (Base Rate minus Platform Fee) are instantly credited to your Provider Wallet. You can withdraw to Mobile Money or Bank Account.</p>
             </div>
           </div>
         </section>
@@ -76,7 +92,7 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
             <li><strong>"Client":</strong> A registered user seeking to purchase services.</li>
             <li><strong>"Provider":</strong> An independent contractor offering services.</li>
             <li><strong>"Escrow":</strong> The secure holding mechanism for funds between payment and service completion.</li>
-            <li><strong>"All-Inclusive Price":</strong> The final amount charged to Clients, including all platform fees.</li>
+            <li><strong>"All-Inclusive Price":</strong> The final amount charged to Clients (GHS), including all platform fees.</li>
           </ul>
         </section>
 
@@ -173,7 +189,7 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
           <h3 class="text-lg font-bold text-slate-900">Types of Cookies We Use</h3>
           <ul class="list-disc pl-5 text-slate-700 space-y-2">
             <li><strong>Strictly Necessary:</strong> Authentication tokens to keep you logged in.</li>
-            <li><strong>Functional:</strong> Storing language and currency preferences.</li>
+            <li><strong>Functional:</strong> Storing language and currency preferences (e.g., GHS).</li>
             <li><strong>Analytics:</strong> Google Analytics to understand platform usage.</li>
           </ul>
         </section>
@@ -194,11 +210,15 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
         </section>
         <section>
            <h3 class="text-lg font-bold text-slate-900">Pricing & Payments</h3>
-           <p class="text-slate-700">The price displayed is <strong>All-Inclusive</strong>. It includes the Provider's rate and all platform fees. You are not charged twice.</p>
+           <p class="text-slate-700">The price displayed is <strong>All-Inclusive (GHS)</strong>. It includes the Provider's rate and all platform fees. You are not charged twice.</p>
         </section>
          <section>
            <h3 class="text-lg font-bold text-slate-900">Escrow Release</h3>
-           <p class="text-slate-700">You must release funds when work is completed. If you do not dispute a completed job within 7 days, funds are automatically released.</p>
+           <p class="text-slate-700">You must release funds when work is completed. If you do not dispute a completed job within 7 days, funds are automatically released. A payment receipt is issued upon release.</p>
+        </section>
+        <section>
+           <h3 class="text-lg font-bold text-slate-900">Reviews</h3>
+           <p class="text-slate-700">You agree to provide honest reviews and star ratings (1-5) based on your actual experience.</p>
         </section>
       </div>
     `
@@ -218,8 +238,12 @@ export const LEGAL_DOCS: Record<string, LegalDocument> = {
            <p class="text-slate-700">You acknowledge that a <strong>10% Provider Fee</strong> will be deducted from your base rate. The Client pays a higher All-Inclusive price.</p>
         </section>
          <section>
-           <h3 class="text-lg font-bold text-slate-900">Service Standards</h3>
-           <p class="text-slate-700">You must maintain professional conduct, complete work as quoted, and only mark jobs "Completed" when finished.</p>
+           <h3 class="text-lg font-bold text-slate-900">Ratings & Performance</h3>
+           <p class="text-slate-700">Your profile rating is calculated as an average of all client reviews. Consistent poor ratings (below 3.0) may result in account suspension.</p>
+        </section>
+         <section>
+           <h3 class="text-lg font-bold text-slate-900">AI Tools</h3>
+           <p class="text-slate-700">The platform provides AI-powered tools to assist with profile creation (Bio/Skills) and messaging. You are responsible for verifying the accuracy of any AI-generated content on your profile.</p>
         </section>
       </div>
     `

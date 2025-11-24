@@ -53,7 +53,7 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, onSelect }) => {
       <div className="flex flex-col justify-between items-end border-t sm:border-t-0 sm:border-l border-slate-100 pt-4 sm:pt-0 sm:pl-6 min-w-[140px]">
         <div className="text-right w-full sm:w-auto flex justify-between sm:block items-center">
             <span className="text-sm text-slate-400">Starting at</span>
-            <div className="text-xl font-bold text-slate-900">${provider.hourlyRate}<span className="text-sm font-normal text-slate-500">/hr</span></div>
+            <div className="text-xl font-bold text-slate-900">GHS {provider.hourlyRate}<span className="text-sm font-normal text-slate-500">/hr</span></div>
         </div>
         <button 
           onClick={() => onSelect(provider)}

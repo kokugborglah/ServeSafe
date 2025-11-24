@@ -52,6 +52,14 @@ export interface MapResult {
   places: MapPlace[];
 }
 
+export interface AppNotification {
+  id: string;
+  type: 'success' | 'info' | 'warning' | 'error';
+  title: string;
+  message: string;
+  timestamp: number;
+}
+
 export enum AppView {
   HOME = 'HOME',
   SEARCH_RESULTS = 'SEARCH_RESULTS',
@@ -59,5 +67,6 @@ export enum AppView {
   ESCROW_DASHBOARD = 'ESCROW_DASHBOARD',
   AI_CONCIERGE = 'AI_CONCIERGE',
   PROVIDER_ONBOARDING = 'PROVIDER_ONBOARDING',
+  PROVIDER_DASHBOARD = 'PROVIDER_DASHBOARD',
   LEGAL = 'LEGAL'
 }
